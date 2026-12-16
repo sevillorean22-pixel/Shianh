@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anhshing Delight Cakes</title>
+<style>
+:root { --pink: #f5d5df; --dark-pink: #a64265; --cream: #fff9f5; --brown: #593b35; }
+* { box-sizing: border-box; scroll-behavior: smooth; }
+body { margin: 0; font-family: Arial, sans-serif; background: var(--cream); color: var(--brown); line-height: 1.6; }
+header { background: var(--pink); padding: 20px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+header h2 { margin: 0; color: var(--dark-pink); }
+nav { display: flex; flex-wrap: wrap; gap: 16px; }
+nav a { color: var(--brown); text-decoration: none; font-weight: bold; }
+nav a:hover { color: var(--dark-pink); }
+.hero { padding: 70px 7%; text-align: center; background: linear-gradient(135deg, #f5d5df, #fff0df); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 10px; color: var(--dark-pink); }
+.hero p { max-width: 600px; margin: 0 auto 24px; }
+.btn { display: inline-block; padding: 12px 22px; background: var(--dark-pink); color: white; text-decoration: none; border: 0; border-radius: 8px; font-weight: bold; cursor: pointer; }
+section { padding: 45px 7%; }
+section h2 { text-align: center; color: var(--dark-pink); margin-bottom: 25px; }
+.cakes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; }
+.cake-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px #593b3515; text-align: center; padding-bottom: 20px; }
+.cake-card img { width: 100%; height: 190px; object-fit: cover; background: var(--pink); }
+.cake-card h3 { margin-bottom: 4px; }
+.price { color: var(--dark-pink); font-weight: bold; }
+.cake-card button { padding: 9px 16px; border: 0; border-radius: 6px; color: white; background: var(--dark-pink); cursor: pointer; }
+#about { background: #fceaf0; text-align: center; }
+.order-form { max-width: 600px; margin: auto; display: grid; gap: 14px; }
+.order-form input, .order-form select, .order-form textarea { width: 100%; padding: 12px; border: 1px solid #ddbac5; border-radius: 7px; font: inherit; background: white; }
+.order-form label { font-weight: bold; }
+#message { text-align: center; overflow-wrap: anywhere; }
+footer { text-align: center; background: var(--brown); color: white; padding: 24px; }
+@media (max-width: 500px) { header { justify-content: center; } nav { justify-content: center; } }
+</style>
+</head>
+<body>
+<header>
+<h2>Anhshing Delight Cakes 🎂</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#cakes">Our Cakes</a>
+<a href="#about">About</a>
+<a href="#order">Order</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<main>
+<section class="hero" id="home">
+<h1>Sweet Moments, Beautiful Cakes</h1>
+<p>Welcome to Anhshing Delight Cakes! Discover delicious cakes made for birthdays, celebrations, and your special moments.</p>
+<a class="btn" href="#cakes">Explore Our Cakes</a>
+</section>
+<section id="cakes">
+<h2>Our Delicious Cakes</h2>
+<div class="cakes">
+<article class="cake-card">
+<img src="https://placehold.co/500x350/f5d5df/593b35?text=Birthday+Cake" alt="Birthday cake placeholder">
+<h3>Birthday Cake</h3>
+<p>A cake for your special day.</p>
+<p class="price">₱500</p>
+<button type="button" onclick="chooseCake('Birthday Cake')">Order This Cake</button>
+</article>
+<article class="cake-card">
+<img src="https://placehold.co/500x350/e9b6a4/593b35?text=Chocolate+Cake" alt="Chocolate cake placeholder">
+<h3>Chocolate Cake</h3>
+<p>Rich chocolate flavor.</p>
+<p class="price">₱600</p>
+<button type="button" onclick="chooseCake('Chocolate Cake')">Order This Cake</button>
+</article>
+<article class="cake-card">
+<img src="https://placehold.co/500x350/fff0df/593b35?text=Wedding+Cake" alt="Wedding cake placeholder">
+<h3>Wedding Cake</h3>
+<p>Elegant cakes for celebrations.</p>
+<p class="price">₱1,500</p>
+<button type="button" onclick="chooseCake('Wedding Cake')">Order This Cake</button>
+</article>
+</div>
+<p style="text-align:center">Sample prices only. Update them to match your actual menu.</p>
+</section>
+<section id="about">
+<h2>About Anhshing Delight Cakes</h2>
+<p>Anhshing Delight Cakes is a cake business website created to showcase cake designs and help customers inquire about orders for their special occasions. Our goal is to make every celebration sweeter.</p>
+</section>
+<section id="order">
+<h2>Order or Inquire About a Cake</h2>
+<form class="order-form" id="cakeForm">
+<label for="customer">Your Name</label>
+<input id="customer" name="customer" placeholder="Enter your full name" required>
+<label for="phone">Contact Number</label>
+<input id="phone" name="phone" type="tel" placeholder="Enter your contact number" required>
+<label for="cake">Choose Your Cake</label>
+<select id="cake" name="cake" required>
+<option value="">Select a cake</option>
+<option>Birthday Cake</option>
+<option>Chocolate Cake</option>
+<option>Wedding Cake</option>
+</select>
+<label for="quantity">Quantity</label>
+<input id="quantity" name="quantity" type="number" min="1" value="1" required>
+<label for="date">Preferred Date</label>
+<input id="date" name="date" type="date" required>
+<label for="details">Cake Design or Message</label>
+<textarea id="details" name="details" rows="4" placeholder="Describe your preferred design"></textarea>
+<button class="btn" type="submit">Submit Inquiry</button>
+</form>
+<p id="message" role="status" aria-live="polite"></p>
+</section>
+<section id="contact">
+<h2>Contact Us</h2>
+<p style="text-align:center">Business: Anhshing Delight Cakes<br>Phone: Add your business contact number<br>Email: Add your business email<br>Facebook: Add your business page link</p>
+</section>
+</main>
+<footer>
+<p>&copy; <span id="year"></span> Anhshing Delight Cakes. All rights reserved.</p>
+<p>Made with love for every celebration.</p>
+</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/**
+ * @param {string} cakeName
+ */
+function chooseCake(cakeName) {
+  document.getElementById("cake").value = cakeName;
+  document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("customer").focus();
+}
+
+document.getElementById("cakeForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const name = data.get("customer");
+  const cake = data.get("cake");
+  const quantity = data.get("quantity");
+  const date = data.get("date");
+  document.getElementById("message").textContent = "Thank you, " + name + "! Your inquiry for " + quantity + " " + cake + " for " + date + " has been prepared. Please contact the bakery to confirm your order.";
+  form.reset();
+});
+</script>
+</body>
+</html>
